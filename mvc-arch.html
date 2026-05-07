@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MVC Architecture Demo</title>
+
+    <style>
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(to right, #4d96ff, #ff6b6b);
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+        .container {
+
+            background-color: white;
+
+            width: 420px;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+
+            text-align: center;
+
+        }
+
+        h1 {
+
+            color: #333;
+
+        }
+
+        input {
+
+            width: 90%;
+
+            padding: 10px;
+
+            margin-top: 10px;
+
+            border-radius: 6px;
+
+            border: 1px solid #ccc;
+
+        }
+
+        button {
+
+            background-color: #4d96ff;
+
+            color: white;
+
+            border: none;
+
+            padding: 10px 20px;
+
+            margin-top: 15px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+        }
+
+        .card {
+
+            background-color: #f4f4f4;
+
+            padding: 12px;
+
+            margin-top: 10px;
+
+            border-radius: 8px;
+
+            text-align: left;
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>MVC Architecture Demo</h1>
+
+        <!-- VIEW -->
+        <input type="text" id="name" placeholder="Enter Student Name">
+
+        <input type="text" id="course" placeholder="Enter Course">
+
+        <button onclick="controller.addStudent()">
+
+            Add Student
+
+        </button>
+
+        <div id="output"></div>
+
+    </div>
+
+    <script>
+
+        // ================= MODEL =================
+
+        let model = {
+
+            students: [],
+
+            addData: function (name, course) {
+
+                this.students.push({
+
+                    name: name,
+                    course: course
+
+                });
+
+            }
+
+        };
+
+        // ================= VIEW =================
+
+        let view = {
+
+            displayData: function (data) {
+
+                let result = "";
+
+                data.forEach(student => {
+
+                    result += `
+
+                        <div class="card">
+
+                            <h3>${student.name}</h3>
+
+                            <p>Course: ${student.course}</p>
+
+                        </div>
+
+                    `;
+                });
+
+                document
+                    .getElementById("output")
+                    .innerHTML = result;
+
+            }
+
+        };
+
+        // ================= CONTROLLER =================
+
+        let controller = {
+
+            addStudent: function () {
+
+                // Get Input Values
+                let name =
+                    document.getElementById("name").value;
+
+                let course =
+                    document.getElementById("course").value;
+
+                // Validation
+                if (name === "" || course === "") {
+
+                    alert("Please fill all fields");
+
+                    return;
+
+                }
+
+                // Send data to Model
+                model.addData(name, course);
+
+                // Update View
+                view.displayData(model.students);
+
+                // Clear Inputs
+                document.getElementById("name").value = "";
+                document.getElementById("course").value = "";
+
+            }
+
+        };
+
+    </script>
+
+</body>
+
+</html>

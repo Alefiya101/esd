@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TypeScript Basics</title>
+
+    <style>
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(to right, #4d96ff, #6bcB77);
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+        .container {
+
+            background-color: white;
+
+            width: 400px;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+
+        }
+
+        h1 {
+
+            color: #333;
+
+        }
+
+        input {
+
+            width: 90%;
+
+            padding: 10px;
+
+            margin-top: 10px;
+
+            border-radius: 6px;
+
+            border: 1px solid #ccc;
+
+        }
+
+        button {
+
+            background-color: #ff6b6b;
+
+            color: white;
+
+            border: none;
+
+            padding: 10px 20px;
+
+            margin-top: 15px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+        }
+
+        .result {
+
+            margin-top: 20px;
+
+            background-color: #f4f4f4;
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>TypeScript Basics</h1>
+
+        <input type="text" id="name" placeholder="Enter Name">
+
+        <input type="number" id="age" placeholder="Enter Age">
+
+        <button onclick="showData()">
+
+            Show Data
+
+        </button>
+
+        <div class="result" id="output">
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // TypeScript-like Variables
+        let username;
+        let age;
+
+        // Function
+        function showData() {
+
+            // Get values
+            username =
+                document.getElementById("name").value;
+
+            age =
+                document.getElementById("age").value;
+
+            // Validation
+            if (username === "" || age === "") {
+
+                alert("Please fill all fields");
+
+                return;
+
+            }
+
+            // Output
+            document
+                .getElementById("output")
+                .innerHTML =
+
+                `
+                    <h3>User Information</h3>
+
+                    <p>
+                        Name: ${username}
+                    </p>
+
+                    <p>
+                        Age: ${age}
+                    </p>
+                `;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

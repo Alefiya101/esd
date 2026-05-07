@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JSON Data Handling</title>
+
+    <style>
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(to right, #4d96ff, #6bcB77);
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+        }
+
+        .container {
+
+            background-color: white;
+
+            width: 450px;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+
+        }
+
+        h1 {
+
+            text-align: center;
+
+            color: #333;
+
+        }
+
+        input {
+
+            width: 100%;
+
+            padding: 10px;
+
+            margin-top: 10px;
+
+            border-radius: 6px;
+
+            border: 1px solid #ccc;
+
+            box-sizing: border-box;
+
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 10px;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            margin-top: 15px;
+
+            font-size: 16px;
+
+        }
+
+        .add-btn {
+            background-color: #4d96ff;
+        }
+
+        .show-btn {
+            background-color: #ff4d6d;
+        }
+
+        .card {
+
+            background-color: #f4f4f4;
+
+            padding: 15px;
+
+            margin-top: 15px;
+
+            border-radius: 10px;
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student JSON Data</h1>
+
+        <!-- Input Fields -->
+        <input type="number" id="id" placeholder="Enter ID">
+
+        <input type="text" id="name" placeholder="Enter Name">
+
+        <input type="text" id="course" placeholder="Enter Course">
+
+        <input type="text" id="city" placeholder="Enter City">
+
+        <!-- Buttons -->
+        <button class="add-btn" onclick="addStudent()">
+
+            Add Student
+
+        </button>
+
+        <button class="show-btn" onclick="showData()">
+
+            Show Students
+
+        </button>
+
+        <!-- Output -->
+        <div id="output"></div>
+
+    </div>
+
+    <script>
+
+        // JSON Array
+        let students = [
+
+            {
+                "id": 1,
+                "name": "Alefiya",
+                "course": "BCA",
+                "city": "Mumbai"
+            }
+
+        ];
+
+        // Function to Add Data
+        function addStudent() {
+
+            // Get input values
+            let id =
+                document.getElementById("id").value;
+
+            let name =
+                document.getElementById("name").value;
+
+            let course =
+                document.getElementById("course").value;
+
+            let city =
+                document.getElementById("city").value;
+
+            // Validation
+            if (id === "" ||
+                name === "" ||
+                course === "" ||
+                city === "") {
+
+                alert("Please fill all fields");
+
+                return;
+            }
+
+            // Create JSON Object
+            let newStudent = {
+
+                "id": id,
+                "name": name,
+                "course": course,
+                "city": city
+
+            };
+
+            // Add object to JSON array
+            students.push(newStudent);
+
+            alert("Student Added Successfully");
+
+            // Clear Inputs
+            document.getElementById("id").value = "";
+            document.getElementById("name").value = "";
+            document.getElementById("course").value = "";
+            document.getElementById("city").value = "";
+
+        }
+
+        // Function to Display Data
+        function showData() {
+
+            let result = "";
+
+            // Loop through JSON Array
+            for (let i = 0; i < students.length; i++) {
+
+                result += `
+
+                    <div class="card">
+
+                        <h3>
+                            ${students[i].name}
+                        </h3>
+
+                        <p>
+                            ID: ${students[i].id}
+                        </p>
+
+                        <p>
+                            Course: ${students[i].course}
+                        </p>
+
+                        <p>
+                            City: ${students[i].city}
+                        </p>
+
+                    </div>
+
+                `;
+            }
+
+            // Display Data
+            document
+                .getElementById("output")
+                .innerHTML = result;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

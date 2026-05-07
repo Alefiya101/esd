@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>jQuery DOM Manipulation</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js">
+    </script>
+
+    <style>
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(to right, #ff6b6b, #4d96ff);
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+        .container {
+
+            background-color: white;
+
+            width: 400px;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+
+        }
+
+        h1 {
+
+            color: #333;
+
+        }
+
+        input {
+
+            width: 90%;
+
+            padding: 10px;
+
+            margin-top: 10px;
+
+            border-radius: 6px;
+
+            border: 1px solid #ccc;
+
+        }
+
+        button {
+
+            padding: 10px 20px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            color: white;
+
+            cursor: pointer;
+
+            margin-top: 15px;
+
+            font-size: 16px;
+
+        }
+
+        .add-btn {
+            background-color: #4d96ff;
+        }
+
+        .hide-btn {
+            background-color: #ff4d6d;
+        }
+
+        .show-btn {
+            background-color: #6bcB77;
+        }
+
+        .task {
+
+            background-color: #f4f4f4;
+
+            padding: 12px;
+
+            margin-top: 10px;
+
+            border-radius: 8px;
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>jQuery To-Do List</h1>
+
+        <input type="text" id="taskInput" placeholder="Enter Task">
+
+        <br>
+
+        <button class="add-btn">
+            Add Task
+        </button>
+
+        <button class="hide-btn">
+            Hide Tasks
+        </button>
+
+        <button class="show-btn">
+            Show Tasks
+        </button>
+
+        <div id="taskList"></div>
+
+    </div>
+
+    <script>
+
+        // Add Task
+        $(".add-btn").click(function () {
+
+            let task =
+                $("#taskInput").val();
+
+            // Validation
+            if (task === "") {
+
+                alert("Please enter task");
+
+                return;
+
+            }
+
+            // Add task dynamically
+            $("#taskList").append(
+
+                `<div class="task">
+                    ${task}
+                 </div>`
+
+            );
+
+            // Clear input
+            $("#taskInput").val("");
+
+        });
+
+        // Hide Tasks
+        $(".hide-btn").click(function () {
+
+            $("#taskList").hide();
+
+        });
+
+        // Show Tasks
+        $(".show-btn").click(function () {
+
+            $("#taskList").show();
+
+        });
+
+    </script>
+
+</body>
+
+</html>

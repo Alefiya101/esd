@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HTML Elements Example</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: white;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        input {
+            margin-bottom: 10px;
+            padding: 8px;
+            width: 100%;
+        }
+
+        button {
+            background-color: #4d96ff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+        }
+
+        video,
+        audio {
+            margin-top: 15px;
+        }
+
+        header,
+        footer {
+            background-color: #4d96ff;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        section {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Semantic Tag -->
+    <header>
+        <h1>HTML Elements Demo</h1>
+    </header>
+
+    <!-- Form -->
+    <section>
+
+        <h2>Student Form</h2>
+
+        <form>
+
+            <label>Name:</label>
+            <input type="text" placeholder="Enter your name">
+
+            <label>Email:</label>
+            <input type="email" placeholder="Enter your email">
+
+            <label>Password:</label>
+            <input type="password" placeholder="Enter password">
+
+            <button type="submit">
+                Submit
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Table -->
+    <section>
+
+        <h2>Student Table</h2>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Course</th>
+            </tr>
+
+            <tr>
+                <td>1</td>
+                <td>Alefiya</td>
+                <td>BCA</td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>John</td>
+                <td>MCA</td>
+            </tr>
+
+        </table>
+
+    </section>
+
+    <!-- Media -->
+    <section>
+
+        <h2>Media Elements</h2>
+
+        <!-- Image -->
+        <img src="https://via.placeholder.com/300" alt="Sample Image">
+
+        <br><br>
+
+        <!-- Audio -->
+        <audio controls>
+            <source src="sample.mp3" type="audio/mpeg">
+        </audio>
+
+        <br><br>
+
+        <!-- Video -->
+        <video width="300" controls>
+
+            <source src="sample.mp4" type="video/mp4">
+
+        </video>
+
+    </section>
+
+    <!-- Semantic Footer -->
+    <footer>
+        HTML Practical Example
+    </footer>
+
+</body>
+
+</html>

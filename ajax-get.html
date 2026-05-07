@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AJAX GET and POST Example</title>
+
+    <style>
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(to right, #4d96ff, #6bcB77);
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+        .container {
+
+            background-color: white;
+
+            width: 450px;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+
+        }
+
+        h1 {
+
+            text-align: center;
+
+            color: #333;
+
+        }
+
+        input {
+
+            width: 100%;
+
+            padding: 10px;
+
+            margin-top: 10px;
+
+            border-radius: 6px;
+
+            border: 1px solid #ccc;
+
+            box-sizing: border-box;
+
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 10px;
+
+            margin-top: 15px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+        }
+
+        .get-btn {
+            background-color: #4d96ff;
+        }
+
+        .post-btn {
+            background-color: #ff4d6d;
+        }
+
+        .card {
+
+            background-color: #f4f4f4;
+
+            padding: 15px;
+
+            margin-top: 15px;
+
+            border-radius: 10px;
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AJAX Demo</h1>
+
+        <!-- GET Button -->
+        <button class="get-btn" onclick="getUsers()">
+
+            Load Users (GET)
+
+        </button>
+
+        <!-- POST Form -->
+        <input type="text" id="name" placeholder="Enter Name">
+
+        <input type="email" id="email" placeholder="Enter Email">
+
+        <button class="post-btn" onclick="addUser()">
+
+            Add User (POST)
+
+        </button>
+
+        <!-- Output -->
+        <div id="output"></div>
+
+    </div>
+
+    <script>
+
+        // GET Request
+        function getUsers() {
+
+            fetch("https://jsonplaceholder.typicode.com/users")
+
+                .then(response => response.json())
+
+                .then(data => {
+
+                    let result = "";
+
+                    // Loop through data
+                    data.slice(0, 5).forEach(user => {
+
+                        result += `
+
+                        <div class="card">
+
+                            <h3>${user.name}</h3>
+
+                            <p>${user.email}</p>
+
+                        </div>
+
+                    `;
+                    });
+
+                    // Display Data
+                    document
+                        .getElementById("output")
+                        .innerHTML = result;
+
+                });
+
+        }
+
+        // POST Request
+        function addUser() {
+
+            // Get input values
+            let name =
+                document.getElementById("name").value;
+
+            let email =
+                document.getElementById("email").value;
+
+            // Validation
+            if (name === "" || email === "") {
+
+                alert("Please fill all fields");
+
+                return;
+
+            }
+
+            // POST Request
+            fetch("https://jsonplaceholder.typicode.com/users", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    name: name,
+                    email: email
+
+                })
+
+            })
+
+                .then(response => response.json())
+
+                .then(data => {
+
+                    // Show response
+                    document
+                        .getElementById("output")
+                        .innerHTML += `
+
+                        <div class="card">
+
+                            <h3>${data.name}</h3>
+
+                            <p>${data.email}</p>
+
+                        </div>
+
+                    `;
+
+                    alert("User Added Successfully");
+
+                });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

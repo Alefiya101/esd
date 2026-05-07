@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JavaScript Basics Project</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4d96ff, #6bcB77);
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+
+            background-color: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            width: 350px;
+
+            text-align: center;
+
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        input {
+
+            width: 90%;
+
+            padding: 10px;
+
+            margin-top: 15px;
+
+            border-radius: 6px;
+
+            border: 1px solid #ccc;
+
+        }
+
+        button {
+
+            margin-top: 15px;
+
+            padding: 10px 20px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            color: white;
+
+            font-size: 16px;
+
+        }
+
+        .add-btn {
+            background-color: #4d96ff;
+        }
+
+        .clear-btn {
+            background-color: #ff4d6d;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+
+            background-color: #f4f4f4;
+
+            margin-top: 10px;
+
+            padding: 10px;
+
+            border-radius: 6px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+        .delete-btn {
+
+            background-color: red;
+
+            border: none;
+
+            color: white;
+
+            padding: 5px 10px;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>To-Do List</h1>
+
+        <input type="text" id="taskInput" placeholder="Enter a task">
+
+        <br>
+
+        <button class="add-btn" onclick="addTask()">
+
+            Add Task
+
+        </button>
+
+        <button class="clear-btn" onclick="clearTasks()">
+
+            Clear All
+
+        </button>
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <script>
+
+        // Variable
+        let taskCount = 0;
+
+        // Function to add task
+        function addTask() {
+
+            // Get input value
+            let task =
+                document.getElementById("taskInput").value;
+
+            // Validation
+            if (task === "") {
+
+                alert("Please enter a task");
+
+                return;
+            }
+
+            // Create new list item
+            let li =
+                document.createElement("li");
+
+            // Increase task count
+            taskCount++;
+
+            // Add text inside list item
+            li.innerHTML =
+                taskCount + ". " + task +
+
+                `<button class="delete-btn"
+                    onclick="deleteTask(this)">
+                    Delete
+                </button>`;
+
+            // Add task to list
+            document
+                .getElementById("taskList")
+                .appendChild(li);
+
+            // Clear input box
+            document
+                .getElementById("taskInput")
+                .value = "";
+
+        }
+
+        // Function to delete task
+        function deleteTask(button) {
+
+            button.parentElement.remove();
+
+        }
+
+        // Function to clear all tasks
+        function clearTasks() {
+
+            document
+                .getElementById("taskList")
+                .innerHTML = "";
+
+            taskCount = 0;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
