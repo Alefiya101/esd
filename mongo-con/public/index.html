@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MongoDB CRUD Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+        }
+
+        .add-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .update-btn {
+            background: #ffc107;
+            color: black;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .show-btn {
+            width: 100%;
+            background: #007bff;
+            color: white;
+        }
+
+        #output {
+            margin-top: 20px;
+            background: black;
+            color: #00ff88;
+            padding: 20px;
+            border-radius: 10px;
+            min-height: 180px;
+            overflow: auto;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>MongoDB CRUD Dashboard</h1>
+
+
+        <!-- ADD STUDENT -->
+
+        <div class="card">
+
+            <h2>Add Student</h2>
+
+            <input type="number" id="id" placeholder="Enter Student ID">
+
+            <input type="text" id="name" placeholder="Enter Student Name">
+
+            <input type="text" id="course" placeholder="Enter Course">
+
+            <button class="add-btn" onclick="addStudent()">
+                Add Student
+            </button>
+
+        </div>
+
+
+
+        <!-- UPDATE STUDENT -->
+
+        <div class="card">
+
+            <h2>Update Student</h2>
+
+            <input type="number" id="updateId" placeholder="Enter Student ID">
+
+            <input type="text" id="updateName" placeholder="Enter New Name">
+
+            <input type="text" id="updateCourse" placeholder="Enter New Course">
+
+            <button class="update-btn" onclick="updateStudent()">
+                Update Student
+            </button>
+
+        </div>
+
+
+
+        <!-- DELETE STUDENT -->
+
+        <div class="card">
+
+            <h2>Delete Student</h2>
+
+            <input type="number" id="deleteId" placeholder="Enter Student ID">
+
+            <button class="delete-btn" onclick="deleteStudent()">
+                Delete Student
+            </button>
+
+        </div>
+
+
+
+        <!-- SHOW BUTTON -->
+
+        <button class="show-btn" onclick="getStudents()">
+            Show All Students
+        </button>
+
+
+
+        <!-- OUTPUT -->
+
+        <div id="output">
+
+            Student records will appear here...
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        async function getStudents() {
+
+            const response = await fetch("/students");
+
+            const data = await response.json();
+
+            document.getElementById("output").innerHTML =
+                JSON.stringify(data, null, 4);
+        }
+
+
+
+        async function addStudent() {
+
+            const id = document.getElementById("id").value;
+
+            const name = document.getElementById("name").value;
+
+            const course = document.getElementById("course").value;
+
+            await fetch("/students", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    id: Number(id),
+
+                    name: name,
+
+                    course: course
+
+                })
+
+            });
+
+            getStudents();
+        }
+
+
+
+        async function updateStudent() {
+
+            const id = document.getElementById("updateId").value;
+
+            const name = document.getElementById("updateName").value;
+
+            const course = document.getElementById("updateCourse").value;
+
+            await fetch(`/students/${id}`, {
+
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    name: name,
+
+                    course: course
+
+                })
+
+            });
+
+            getStudents();
+        }
+
+
+
+        async function deleteStudent() {
+
+            const id = document.getElementById("deleteId").value;
+
+            await fetch(`/students/${id}`, {
+
+                method: "DELETE"
+
+            });
+
+            getStudents();
+        }
+
+    </script>
+
+</body>
+
+</html>
